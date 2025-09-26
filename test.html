@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Play PCM Audio</title>
+</head>
+<body style="background:#111; color:white; font-family:sans-serif; text-align:center; padding:50px;">
+  <h1>Play Captured Mic Audio</h1>
+  <button onclick="playAudio()">▶️ Play Audio</button>
+  <br><br>
+  <audio id="audioPlayer" controls></audio>
+
+  <script>
+      const audioChunks = [
+        {"type":"mic_audio","data":"aP9PAKr+tPmJ9tr6LAAC///7Pv00/l77ZfkA+dj3cPkF/Sr9iPzW/aEAhwBu/c78afz/+hH7x/tc+ev0YPQI9233bPRl8prwRu3G6SjpuOoo6QrnoefW5mTiJuLs5WLo2uY152zpRuv97OvtK+3C7kT2Rfhf9En0C/pv/Zn+9wG5BCL48gBpBSgHVgVHCeYP9A6tDpAQ8w6aDqcSjBQEE90TwBVLEQ0ObRAeDl4IFweOC74KTAdgBtkGrgSbAQgDNgBO/R36b/iu9qj0l/Mc8rPwhPEz8sPx0/Ke80X1xPpO/vj7vPo5ANQEEgZ4B0gL8AzcDNkPuBQxGKcZWBs4HdIguyUhKE8oDClEKFolXSkzLrwtwCaxIu8hiB85HDoaZRhTGKEYpBayF4oZLhh8F/kdtCWJK+IvkzOpNwc7yj4DPkY7Rz1JQBQ91DaPN9Q6Djr4Nbsz4DPeNi838y5WKEUl2iLAGtEU/RLVDmoKQQzhDgAMPgkBCUYI0wcVBhEDOwL1Ay4FcgSmAE3+1/u4/ML+3P1q+5T67vkU+LD2I/Wk9SX3MPkC+vf4bviB+SX4TPbR9qv5Q/gK9Qzyu/E78NruYu3e6rvpqedS5bzhX+Ko543pU+YW4i3hW+OL46fiuuPt4cfcs9yL3EDafNlP1YPQXNNT1+rX19fZ2W7b5tu63WndK9wB3bbgeeDt3VDdPN4G3Rjcodok26DcyN2v3fTb6dwW5AHp0ubk5zftFvN09eD3uPey+NT6J/vF+HD2O/Rb8wvzEPKd8W/0NPPd8MzwG+7r6QTrpOs56ojpZOz57aTvPPC17fXtovDe78PtN+7x72Lxw/Fi8eXu6O+i9jX6kfYc9937R/2F+hj5cvhB+P34Av2NAdABuP5T/dn9hP/SArMEagSpA0YAnf3a+1j6sPn3+H/5Jvt9/4UE5wYxCZMLkRJ4FJ8PVAvPC3IOZxBPEUYUPRYyF2UWYRUMF2ob1xvsF9QVYRUcF08ZKRmDFGUR/BElD34L3geHB38F5gDs+j33dPbq86zvvu+E87LzwfG28A7xi+5T7UfsnekF6uLsUOwd6arqou5i7irrVul+7pLxAPMj9H73mvlA+Ub8vAHxBBsFEgZ4CBsKIQ0EDkcNZgv4CToPNhPzEEIOPg5pDMEJWgtUEpUV8xHSD9YTzRhKGYIY+Rn7FwAUehQdE/UNMAnnCCsJWQhlB64GVwTGAlUC9AVzBwUGDgdoC4EPaA9KEDAV5xovHgAgJiLjJY4qNS9UMFowjjAnM8s3MDlXOH40yDLlMmsxVS3XKiQoXCYHJdAiXyCqHcQcmhlNFNAOZgyHCzIJ4waGA5wBRgMrBLwCCwEhBBgFiATNBA=="}
+        ,{"type":"mic_audio","data":"FwVXAtX/bv0z/mcBdv+a+HL2Hvdf9g737fqK/Gr90v3C/Bv9FgEiBH0Bq/8WAz4EjAAcAcsFBAaKAy0FTgk0C7wLqwrgB58FTwcJBkwCVv9zAZ4CGgPGBZoF9wEqAKn/+/zG/Gv+q/0E+iL3JfaL9HHu2uhd5Tvl6eQu48PfN94A4dHj0OSC5vHmE+QB4nXlies68APxzvDe8Ljzf/Wx9ef3c/nB+Cb3kvgM+i/6Xv1BAPMAMQCwAHwAif5K/AP9IAB8AbwAXPsl9+H4DvvE/EL+lfub9r30svQk8XbugOwj7dLu6PDc8Q/wSfAH8d3zYfkG//QAMAFfArsF2gYvB3cI8gtICxYOIRQwFygWnBf9GngdnCCoI/QjySOfIVUfdh5zHFIdyyHnIRwfwRzUHDsffiDFHYAaJxqKG2QbVxl1GgQbOhlAGOkVBxIHEdMTZhTkE2cSkg4rDKoNXw1QC/EJ4wkQB0wDXgHOATT+x/k5+XX5ifZO9cnytu1P5zDiEt7X3KDZKdOAzNLJsch3x/bEmMNmwYi/kL9LwX3BnsAmwrzE8cUExNvCZsZAyL/Hx8lozg7SHNS/2Bbd1uKx52zu6PJP9Rf5BP1bAPsCIwWkBOgFmAgACkcJpwh5BykFTwSyBNECYP/T+3j5yfcr9AbvhuxP7WruEuwc6Pbk5uUu6Dzr9+th7dDvIe4f7WXvwPCt7jvtV/Gw8mDztPOR8crtM+5W8NvvdfF+9qT3L/X09VD36fVn9zP5pvkj+cL8/v2W/Tz+L/5s/jX+qf+zAC8B/v/+//7//v/+//7//v/+/wIAAgACAAIAAgACAAIAAgD+//7//v/+//7//v/+//7/AgACAAIAAgACAAIAAgACAP7//v/+//7//v/+//7//v8CAAIAAgACAAIAAgACAAIA/v/+//7//v/+//7//v/+/wIAAgACAAIAAgACAAIAAgD+//7//v/+//7//v/+//7/AgACAAIAAgACAAIAAgACAP7//v/+//7//v/+//7/YQElABb++f1C/5D89Pld/EL7A/nv/eYCuAUVB68H1AlZC5wL6QwSEGcT7BWqF+EZ8hitFuQZCRxQHE4b8hgRGL8ZdBxJHnMdfRv8HOsbLhfaFLUW4RQcEtAQGBDuDuILJAu7CmgJBAipCJcL/gssCZ4HfAk4DSwNrwrZCN8ItAciBCgBQP/m/un9sf04/er/4QHRA5sCbgBE/jf8TvrC+UH6VPeu9ar2A/1KA/QDfgGLAuMDvASHBboFzATDBdEGXAXUArkCTwBv+wT7wf0//Cr69flq/CT+sf6//Ez51PdF95z5Z/qe/DIBzQYdC/sN7w2NDUUOMxGiElsS6hHwEA=="}
+        ,{"type":"mic_audio","data":"WA9FDd4MTwzGCMEDjgKcAXcARAAJ/9z9iQA9ALH8A/p++WD3LfXt8dLvee+p8EXxuvQs9jH37feo9/f3n/ZW+Aj5JfnU+On4Afvh97P2DPdT97L0IvJF8ffvau0P7aztgu397YDwrfFF9Cz3f/pE+yn+/f8AAuwEyggyC4UNBQ1pCgAI2wePCv8KfQrCCJsFJgL8AOL/Avuu91n2C/XC8x7z9/Hv8gr2GvnZ+tX8o/8FAyQG/Ak8DB4RSRRYFYgVVBfTGoMakhvQGFgWCxXaET4NNgq9CTcK9Ao3C9cLsAtLBoQAyP+3/xv9Ofi+91b5L/lb+Zv4Rvqi/pf9oPjV9z/8rwA3ALn/vwB6/l374ftY/h/+jP+vAcIC8QIGAbABTgM1Bg0FIADC/j0ExwV/AMz/cwFRAYoCxQTeA+3+uf3I/cT/TwI3BasGoQiqCqkLagxZDCIMnwvUC/UL8Q9WE8IV5RcsGMQV7BS7F4YWOhSrFnEboB1bHDUa2xiDGTsbThifF58WBBZRFQsVGxZSFi0WdRU0FQIVxBJQEJER3RDcDXUL9grICfIGYQVDBWgHUwmsCQMIdAYeBZUDygHtAScFygmyC0cJXQmBCH8I8giABm4EAARFBhoFngHo/qv9V/99/2T/AgACAAIAAgACAAIA/v/+//7//v/+//7//v8G/+v+w/vJ9u30qPXt8frvKPT29n/4Iw3pDBgKewmqBzgGpwqiD+wPUA7REJER5RCoD0sRshJYEIMKHgXrAzYEVgBN/Pr2QvOi71nu6O1a7ifuR++S8aH2Vfsv/H36Uvnu+V75/PhI+CD2ivRA9lD2HvZx9eH2F/lV+GX3fvdU+Az4ePWd8pbyM/MU9OD1YPrK/dL8Z/2I/+T/nf/lAYIDZgJPBC0HTAhVCGQMZA4ZDjgMrAvMDS0OJAqoBWAEcv9o+u/0/fJs8Cvw9+xg6prniuUI4qPgg+LZ5DLl/OKI4mvkf+Q/5svrzPLL97v6Uv5YAZIArv9gAEcB2P4F/mv/UwJLBJgFLgdaCYcMxQ4jDhgNyA7ADcQPFA7yCBgFVwTTAXz9JfuF/W8AMwDw/lwCVQi9B98FZgYXCSUKFwztDhwOsQ1SDqwOKRHGEyYVMhU/GowdqxtaGcAZfBdTE84RkRLpENAQVRNDEvULrgdqCPUG9wSsAff+ifu1+WL4evVW8fru+Oqk6bro7OTv4W/f0d9O3nnd6N1x33Dh6eIw5ZbpJ+6p8EXzMvYo+Rf91QItAoIBxAOZBRoHAAvfDLUM6Q41D/sOqw0QD/MNgwzcC84JNgnJBycIgwfMBrMGVAZ8BqkDMgLuAlQC3wAGAC8A0ABg/xj9/vol+z76jPjm9Q=="}
+        ,{"type":"mic_audio","data":"8PNJ9g72ZvQd9hf5EPyw+p33EflL+879sgC/A18FkwU2BkwHmQqiDJILAwwADp8PbRDTEZYQhhDAEpMVaBdLGFkXaRrSHvgiVCTEJv8qKizaKdEogCU/IZkeER3NGocY0xQGEr4PYwvwCJEFmwE2/vH8Hf3P/GD7Y/xg+7z5SflR/BP+oP6V/4//4v2i/Xb7xPiZ9mb4yfrs/CD+Qf9X/+n+s//vAAT//P6gAMgCpgLbAhQFwweKCh4MMQwtDNQMeg4qDp8LDwhXBToDoAPcA7QBmf5t/tH8xfnI8tXvT+1B6Xblj+Wf6jvgHd2W2rTZ1NrO2+zbl9xs3OnZ69hi28red+F34Zjhc+Aa4BvioOJy45nlcOad5+foNOwU7sjr4OiU6tbswezf7IjuDPBp8dXz+/g1/goBJAP9BLUHxQr7DfoOog6GEbsWKxtiGe0WjBT/FVEXsxfaFx0XaxQUEM4OpAz1C0QLlAxrDQoOag1iD/kPsQ96EgoUuxXNF7QacR76HisgByLsI4Qm0CbgI7cjoyU3IpccDxsCHAwashMlDxsMCAjgA1wEKwYjBBMDKgXPCIUJsQqxDEcMVwoOCFUG2AWWB1cJsQnUCcYKDg5JEB0PoA1zDu4PNA4VC5gFhgHuAWUBRv6T+3f6M/rP+P/3e/iv+Gv4JvmU+6T9FP3c+mf6TP7lAXUC+v9mAAUCwwJ4AEb/PQFhBY0IrAcKBDIC/v8y/2/+tvsI+p36z/oB+af1ZfHp8U30Q/bm9Wn2OvcH+Pv5tP4KBQMLRg9zEesRlxKREeIQlhF4EzgSwA8/DxwNmguVCuQJ8QjuCSgHIgJO/ij9Wvp69qrzovEB8Cjtm+uN52zim92R2crV6dOZ09zTcNID0sTRss/hzELNUc7hzSzNncx1zRrPUtEW0XrRgNSq1gHWmNWL1cPVPNgs2zbc2tsP2hrcNt5b3sLh2OUi6gTvvPNK9C70GvXo+Bf64fkT+oP5Dvda8z7x0PJQ81fwXO0E75bxA/Hk76XyXvdf+7n7mPuj/uADdQXpB2cM7BDeErYRyhIiFF0S1BBjEV0T0xMqFvoW9hmPHCEeCR/bIK8fuSBlIoIgPR+RHrkczRpfGU8W5hVBFz8YBRjNFWESKQ6aDYcNdBCmEQ8T8BQ4FEwTfhSgFAwTEhM/E+MRxg8xEAoRwhARD/4N6w5xDU8LsQpOCagGTQVXAov9pfxP/Xb80PgS933z2O6K6/Dpo+ne6UPoaOQ14xfkFOf95Xvk8eO94bfgMN9U39/gh+Be3zziQ+X/6QHtzuxJ7obxp/Q5+Wz7BPsh+hf6l/xY/WD9Kf9zAdYC5QL0AtcEEggyCa4KEgo9CoEKIQuUCg=="}
+        ,{"type":"mic_audio","data":"CwgaCuYLFQvCCgkLlwn7CnsLuwt9DOIMnwlfCM8JVQvfDRUSKBKgD+sMYAoqCrwI1AXGAxMESgNpAgEEVwbsBGcCUQPdBz4Mvw64DkoRdxT7EuERRBImEqEQmw+8DncOPgyyC34LuAw3CuwG9QOEAsoETgdDCVcHIgbFBJMDFgIv/xn+m/1H+gT21/Q29ar10vR49Uz2EPZs9DbyzfCe76brnOf15+jpTerX6j7s9e3b7Ajt7O4I8kv2q/ci+NL8wQBVAccBvAQYBjoEogJnA4sDKwJzAvkDBgbxB+cHOgh2Bc8DTwFFAOb+Fv7b/rH/NALqAKj8BfyU/Wr9Nv33/uEBDgPNAjMDjAOkAeYAeAFOAi4DJwFLAJD/nfyo93D1zfOZ8vzuCO0d6gDoyOW74/nk9OYo6Pvmgebq5sjkl+AI3tPeqt0M3oDgoOCn3p/d0t723zPh5+FL5Jzpf+227lvynfbC+938xv/lBG0EBwTHAy0FHQawCDkK6AzFDlkO1w+gET8TDRKuEX4TExWMFB0WbheEF4wV1hFCD4kMoQuLCqQMaw7ZD1kRhhJCEmwQMA6UDUoOuwyOCbUH4AhDBmECMwIfBCgG5wcGB7wEXgPgA6gD9AIrAogDrASoBTkHyAllDLYMzAxwDvIPFhHFFagaIh8NHp8eSx9gIdIi2iPyH7kceBv4GyAbphdxF1MZWxnMGWcbQBqGGH8Zuxk0Gf0XaRjVFZ8TShPxE28UahTrEmEQ3AzsByYCKAFhAisCPgG+/4MBqgAh/vH/eQF+AycDewIgA50EkAVpAy0C4QFEA64DxgUwCHIJewoMC4wLUgx+DDANQRFhEu0QfQ+SEJURqxBuEdwS0hKGEbcR9RANDawL6grcC8kJQAgrB5AGuASpAk8CBgPuAHf9bPyW/Tv+1P9A/Uz/Dv6D/Tj9gf69/G35i/aW8bfsGOtN5yDhfN2d3kLfBN3f2nPbXduz29bdr91h287Yrdio2ADY7Nir2GTWntTA1XfWLNZQ1EXUjNYX1tHUpdRI1wDYvdeb2VPcyN5q3hPhWui97yjyOfP49Bf22fbX9xv4hPji90D5OPgV+dn7lPwH/dT7B/6g/Rr7z/j9+Zj8c/ue+zb6O/mF+vj4gPpF/Aj9PP2Z/cn9Ef2F/osESAmGCZMKwQzsD/8R+RO2FVoYIxgOGa0a8BpoHDIdTRyXHOsegB/0GwQbyhcFFKETSxFQD/MOOw17CmgIeQdhCEkHUwaFBaMDFALyAHwAwv2j9+byVPIA86Hu0O3u72HxLfIG8R/wQ/Km9Bz2M/oU/j8B1wHkAfoDYgM8A30Bof5B/kL+Kv9R/6D/uf9NATsAdgANATsBqQKmAw=="}
+      // ... (more if needed)
+    ];
+
+    function base64ToPCMArray(base64) {
+      const binary = atob(base64);
+      const buffer = new Uint8Array(binary.length);
+      for (let i = 0; i < binary.length; i++) {
+        buffer[i] = binary.charCodeAt(i);
+      }
+      return buffer;
+    }
+
+    function encodeWAV(pcmData, sampleRate = 16000, numChannels = 1, bitsPerSample = 16) {
+      const byteRate = sampleRate * numChannels * bitsPerSample / 8;
+      const blockAlign = numChannels * bitsPerSample / 8;
+      const dataSize = pcmData.length;
+
+      const buffer = new ArrayBuffer(44 + dataSize);
+      const view = new DataView(buffer);
+
+      const writeString = (offset, str) => {
+        for (let i = 0; i < str.length; i++) {
+          view.setUint8(offset + i, str.charCodeAt(i));
+        }
+      };
+
+      writeString(0, 'RIFF');
+      view.setUint32(4, 36 + dataSize, true);
+      writeString(8, 'WAVE');
+      writeString(12, 'fmt ');
+      view.setUint32(16, 16, true);
+      view.setUint16(20, 1, true); // PCM
+      view.setUint16(22, numChannels, true);
+      view.setUint32(24, sampleRate, true);
+      view.setUint32(28, byteRate, true);
+      view.setUint16(32, blockAlign, true);
+      view.setUint16(34, bitsPerSample, true);
+      writeString(36, 'data');
+      view.setUint32(40, dataSize, true);
+
+      for (let i = 0; i < pcmData.length; i++) {
+        view.setUint8(44 + i, pcmData[i]);
+      }
+
+      return new Blob([view], { type: 'audio/wav' });
+    }
+
+    function playAudio() {
+      const pcmChunks = audioChunks.map(chunk => base64ToPCMArray(chunk.data));
+      const fullPCM = new Uint8Array(pcmChunks.reduce((acc, val) => acc.concat(Array.from(val)), []));
+      const wavBlob = encodeWAV(fullPCM);
+      const url = URL.createObjectURL(wavBlob);
+
+      const audio = document.getElementById("audioPlayer");
+      audio.src = url;
+      audio.play();
+    }
+  </script>
+</body>
+</html>
